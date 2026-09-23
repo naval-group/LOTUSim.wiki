@@ -48,6 +48,7 @@ It needs admin rights, but only once per machine:
  
 ```sh
 sudo tee -a /etc/nix/nix.conf <<'EOF'
+experimental-features = nix-command flakes
 extra-substituters = https://ros.cachix.org
 extra-trusted-public-keys = ros.cachix.org-1:dSyZxI8geDCJrwgvCOHDoAfOm5sV1wCPjBkKL+38Rvo=
 EOF
@@ -68,7 +69,12 @@ Install the one matching your graphics card:
 nix profile add github:nix-community/nixGL#nixGLIntel     # Intel graphics
 ```
 
-Swap `nixGLIntel` for `nixGLNvidia` if you have an Nvidia card. See the [nixGL project](https://github.com/nix-community/nixGL) if you're unsure which you have.
+On an NVIDIA or hybrid/Optimus machine, also add the NVIDIA bridge so rendering uses the discrete GPU instead of falling back to Intel — this reads your driver's exact version off the running machine, so it needs --impure, and NVIDIA's userspace driver is unfree:
+```
+NIXPKGS_ALLOW_UNFREE=1 nix profile add --impure github:nix-community/nixGL#nixGLNvidia
+```
+
+See the [nixGL project](https://github.com/nix-community/nixGL) if you're unsure.
 
 You're now ready to run LOTUSim!
  
