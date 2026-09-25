@@ -12,9 +12,9 @@ LOTUSim runs natively on **Linux and macOS**.
  
 - [One-time setup](#one-time-setup)
 - [Pick your path](#pick-your-path)
-- [Path A - Run without installing](#path-a--run-without-installing)
-- [Path B - Install LOTUSim](#path-b--install-lotusim)
-- [Path C - Set up a dev environment](#path-c--set-up-a-dev-environment)
+- [Path A - Run without installing](#path-a---run-without-installing)
+- [Path B - Install LOTUSim](#path-b---install-lotusim)
+- [Path C - Set up a dev environment](#path-c---set-up-a-dev-environment)
 - [Windows users](#windows-users)
 - [Try your first scenario](#try-your-first-scenario)
 - [Optional: Set up the 3D rendering](#optional-set-up-the-3d-rendering)
@@ -87,8 +87,8 @@ There are three ways to get LOTUSim, depending on what you want to do:
 | I want to... | Use this path |
 |---|---|
 | Just try it out, nothing left behind afterwards | [Path A - Run without installing](#path-a--run-without-installing) |
-| Have `lotusim` available any time, like a normal app | [Path B - Install LOTUSim](#path-b--install-lotusim) |
-| Change or contribute to LOTUSim's code | [Path C - Set up a dev environment](#path-c--set-up-a-dev-environment) |
+| Have `lotusim` available any time, like a normal app | [Path B - Install LOTUSim](#path-b---install-lotusim) |
+| Change or contribute to LOTUSim's code | [Path C - Set up a dev environment](#path-c---set-up-a-dev-environment) |
  
 ---
 
