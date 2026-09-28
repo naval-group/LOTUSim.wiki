@@ -32,6 +32,7 @@ Do this section once, no matter which path you choose.
  
 ### Step 1 - Install Nix
  
+LOTUSim is installed and run through **Nix**, a package manager that downloads everything the simulator needs (ROS 2, Gazebo, and all their dependencies) into its own isolated location on your computer. It won't conflict with or change anything else you have installed. You don't need to know Nix to use LOTUSim.
 Open a terminal and run:
 
 ```sh
@@ -57,6 +58,7 @@ sudo systemctl restart nix-daemon   # macOS: sudo launchctl kickstart -k system/
  
 > Without a trusted key the cache's signatures do not verify, so Nix builds from source anyway. That is why this step is not optional. A single-user install has no daemon and no `trusted-users`, and can skip it.
 > If `systemctl` isn't found (e.g. macOS or a single-user Nix install), restart whichever service manager your install uses, or simply restart your computer.
+> `/etc/nix/nix.conf` is the system-wide file, so the keys are trusted for every user and the signatures verify.
  
 ### Step 3 - Install the GPU bridge
 Skip this step you just want to use Podman (Path A, Option 2).
@@ -69,7 +71,7 @@ Install the one matching your graphics card:
 nix profile add github:nix-community/nixGL#nixGLIntel     # Intel graphics
 ```
 
-On an NVIDIA or hybrid/Optimus machine, also add the NVIDIA bridge so rendering uses the discrete GPU instead of falling back to Intel — this reads your driver's exact version off the running machine, so it needs --impure, and NVIDIA's userspace driver is unfree:
+On an NVIDIA or hybrid/Optimus machine, also add the NVIDIA bridge so rendering uses the discrete GPU instead of falling back to Intel — this reads your driver's exact version off the running machine, so it needs `--impure`, and NVIDIA's userspace driver is unfree:
 ```
 NIXPKGS_ALLOW_UNFREE=1 nix profile add --impure github:nix-community/nixGL#nixGLNvidia
 ```
