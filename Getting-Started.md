@@ -1,21 +1,21 @@
 **Get LOTUSim installed and running a live example in about 10 minutes!**
 
-LOTUSim is installed and run through **Nix**, a package manager that downloads everything the simulator needs (ROS 2, Gazebo, and all their dependencies) into its own isolated location on your computer. It won't conflict with or change anything else you have installed.
+There are two ways to run LOTUSim:
 
-You don't need to know Nix to use LOTUSim. Follow the steps below in order and you'll have a working simulation in a few minutes.
+- **With a container** (Podman). The quickest way to try it: one command, and no Nix needed.
+- **With Nix**, a package manager that downloads everything the simulator needs (ROS 2, Gazebo, and all their dependencies) into its own isolated location on your computer. It won't conflict with or change anything else you have installed, and you don't need to know Nix to use it. This is the way to install LOTUSim permanently or to develop it.
 
-LOTUSim runs natively on **Linux and macOS**.
-
-> **On Windows?** Nix doesn't run natively on Windows. Skip ahead to [Windows users](#windows-users). You'll run everything inside WSL2, then the rest of this guide applies exactly as written.
+LOTUSim runs natively on **Linux and macOS**. On **Windows**, the Nix paths run inside WSL2; see the Windows tab under [One-time setup](#one-time-setup).
 
 ## Contents
  
-- [One-time setup](#one-time-setup)
 - [Pick your path](#pick-your-path)
-- [Path A - Run without installing](#path-a---run-without-installing)
-- [Path B - Install LOTUSim](#path-b---install-lotusim)
-- [Path C - Set up your dev environment](#path-c---set-up-your-dev-environment)
-- [Windows users](#windows-users)
+- [Run with a container (no Nix)](#run-with-a-container-no-nix)
+- [Run with Nix](#run-with-nix)
+  - [One-time setup](#one-time-setup)
+  - [Path A - Run without installing](#path-a---run-without-installing)
+  - [Path B - Install LOTUSim](#path-b---install-lotusim)
+  - [Path C - Set up your dev environment](#path-c---set-up-your-dev-environment)
 - [Try your first scenario](#try-your-first-scenario)
 - [Optional: Set up the 3D rendering](#optional-set-up-the-3d-rendering)
 - [Developing for LOTUSim](#developing-for-lotusim)
@@ -26,86 +26,18 @@ LOTUSim runs natively on **Linux and macOS**.
 
 ---
 
-## One-time setup
- 
-Do this section once, no matter which path you choose.
- 
-### Step 1 - Install Nix
- 
-LOTUSim is installed and run through **Nix**, a package manager that downloads everything the simulator needs (ROS 2, Gazebo, and all their dependencies) into its own isolated location on your computer. It won't conflict with or change anything else you have installed. You don't need to know Nix to use LOTUSim.
-Open a terminal and run:
-
-```sh
-curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon
-```
- 
-Once it finishes, **close your terminal window and open a new one** so the changes take effect. Other install options (for special setups) are listed on [Nix website](https://nixos.org/download/).
- 
-### Step 2 - Add the ROS package cache
- 
-LOTUSim depends on Gazebo/ROS packages that aren't part of Nix's normal download cache. Without this step, the very first time you build or run LOTUSim, Nix will quietly compile those packages from scratch, that can take **about an hour**, with no progress message explaining why. This step lets Nix download them pre-built instead, which takes seconds.
- 
-It needs admin rights, but only once per machine:
- 
-```sh
-sudo tee -a /etc/nix/nix.conf <<'EOF'
-experimental-features = nix-command flakes
-extra-substituters = https://ros.cachix.org
-extra-trusted-public-keys = ros.cachix.org-1:dSyZxI8geDCJrwgvCOHDoAfOm5sV1wCPjBkKL+38Rvo=
-EOF
-sudo systemctl restart nix-daemon   # macOS: sudo launchctl kickstart -k system/org.nixos.nix-daemon
-```
- 
-> Without a trusted key the cache's signatures do not verify, so Nix builds from source anyway. That is why this step is not optional. A single-user install has no daemon and no `trusted-users`, and can skip it.
-> If `systemctl` isn't found (e.g. macOS or a single-user Nix install), restart whichever service manager your install uses, or simply restart your computer.
-> `/etc/nix/nix.conf` is the system-wide file, so the keys are trusted for every user and the signatures verify.
- 
-### Step 3 - Install the GPU bridge
-Skip this step you just want to use Podman (Path A, Option 2).
- 
-#### What is a GPU bridge?
-LOTUSim's 3D window needs to talk to your graphics card. On most Linux distributions, Nix programs can't see your machine's GPU by default. Without this bridge, the simulation window may not open.
- 
-Install the one matching your graphics card:
-```sh
-nix profile add github:nix-community/nixGL#nixGLIntel     # Intel graphics
-```
-
-On an NVIDIA or hybrid/Optimus machine, also add the NVIDIA bridge so rendering uses the discrete GPU instead of falling back to Intel — this reads your driver's exact version off the running machine, so it needs `--impure`, and NVIDIA's userspace driver is unfree:
-```
-NIXPKGS_ALLOW_UNFREE=1 nix profile add --impure github:nix-community/nixGL#nixGLNvidia
-```
-
-See the [nixGL project](https://github.com/nix-community/nixGL) if you're unsure.
-
-You're now ready to run LOTUSim!
- 
----
-
 ## Pick your path
  
-There are three ways to get LOTUSim, depending on what you want to do:
- 
-| I want to... | Use this path |
-|---|---|
-| Just try it out, nothing left behind afterwards | [Path A - Run without installing](#path-a---run-without-installing) |
-| Have `lotusim` available any time, like a normal app | [Path B - Install LOTUSim](#path-b---install-lotusim) |
-| Change or contribute to LOTUSim's code | [Path C - Set up a dev environment](#path-c---set-up-your-dev-environment) |
+| I want to... | Use this path | Needs Nix? |
+|---|---|---|
+| Try it out quickly, with nothing to set up | [Run with a container](#run-with-a-container-no-nix) | No |
+| Try it out with Nix, without installing lotusim | [Path A - Run without installing](#path-a---run-without-installing) | Yes |
+| Have `lotusim` available any time, like a normal app | [Path B - Install LOTUSim](#path-b---install-lotusim) | Yes |
+| Change or contribute to LOTUSim's code | [Path C - Set up your dev environment](#path-c---set-up-your-dev-environment) | Yes |
  
 ---
 
-## Path A - Run without installing
- 
-Good for a first try. Nothing is added to your system permanently (aside from Nix itself).
- 
-Pick **one** of these two:
- 
-**Option 1 - via Nix**
-```sh
-nix run github:naval-group/LOTUSim -- run
-```
-
-**Option 2 - via a container (Podman)**
+## Run with a container (no Nix)
 
 You'll need **Podman version 6 or later** installed, check with `podman --version`, and upgrade if it's older. Then:
 
@@ -113,9 +45,191 @@ You'll need **Podman version 6 or later** installed, check with `podman --versio
 podman run --rm ghcr.io/naval-group/lotusim
 ```
  
-For **Nvidia** cards, you will need the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) installed and configured to use Podman, or the 3D window won't render.
+For **NVIDIA** cards, you will need the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) installed and configured to use Podman, or the 3D window won't render.
  
 Once it's running, jump to [Try your first scenario](#try-your-first-scenario).
+
+---
+
+# Run with Nix
+
+Paths A, B and C all run LOTUSim through Nix. Do the one-time setup first, then pick one.
+
+## One-time setup
+ 
+Do this once per machine. Pick your OS:
+ 
+<details>
+<summary><b>Linux / macOS</b></summary>
+
+#### Step 1 - Install Nix
+
+Open a terminal and run:
+
+```sh
+curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon
+```
+
+Once it finishes, **close your terminal window and open a new one** so the changes take effect. For more options, check their official website: [Nix website](https://nixos.org/download/).
+
+#### Step 2 - Add the binary caches
+
+LOTUSim depends on Gazebo/ROS packages, and on Naval Group's own builds, that aren't part of Nix's normal download cache. Without this step, the very first time you build or run LOTUSim, Nix will quietly compile those packages from scratch, that can take **about an hour**, with no progress message explaining why. It needs admin rights, only once per machine:
+
+```sh
+sudo tee -a /etc/nix/nix.conf <<'EOF'
+experimental-features = nix-command flakes
+extra-substituters = https://ros.cachix.org https://naval-group.cachix.org
+extra-trusted-public-keys = ros.cachix.org-1:dSyZxI8geDCJrwgvCOHDoAfOm5sV1wCPjBkKL+38Rvo= naval-group.cachix.org-1:ytTEzFEeuzQrC9IRYLzHGa5OnM65G95M6/sbPd0fy28=
+EOF
+sudo systemctl restart nix-daemon   # macOS: sudo launchctl kickstart -k system/org.nixos.nix-daemon
+```
+
+> `/etc/nix/nix.conf` is the system-wide file, so the keys are trusted for every user and the signatures verify.
+
+#### Step 3 - Install a graphics bridge (optional, Linux only)
+
+Programs installed through Nix can't see your system's graphics drivers on their own, so LOTUSim's 3D Gazebo window may fail to open or fall back to slow software rendering. [nixGL](https://github.com/nix-community/nixGL) bridges that gap by pointing LOTUSim at the driver already on your machine. It's optional: pick the bridge that matches your graphics card, or skip it and come back here if `lotusim run --gui` doesn't open a window. macOS users can skip this step.
+
+Not sure which graphics card you have? Run `lspci | grep -iE 'vga|3d'`.
+
+**Intel or AMD** (both use the open-source Mesa drivers, so they share one bridge despite the `Intel` in its name):
+
+```sh
+nix profile add github:nix-community/nixGL#nixGLIntel
+```
+
+**NVIDIA**, including hybrid/Optimus laptops (for hybrid laptops, install the Intel/AMD bridge above too). It reads your installed driver's exact version, so it needs `--impure`, and NVIDIA's driver is unfree, so it needs `NIXPKGS_ALLOW_UNFREE=1`:
+
+```sh
+NIXPKGS_ALLOW_UNFREE=1 nix profile add --impure github:nix-community/nixGL#nixGLNvidia
+```
+
+</details>
+
+<details>
+<summary><b>Windows (WSL2)</b></summary>
+
+Nix doesn't run natively on Windows, so you'll run LOTUSim inside **NixOS-WSL**, a full NixOS system running under WSL2.
+
+##### 1. Install WSL (skip if you already have it)
+
+Open PowerShell **as Administrator** and run:
+
+```
+wsl --install --no-distribution
+```
+
+Restart Windows if prompted.
+
+##### 2. Install NixOS-WSL
+
+Download `nixos.wsl` from the [latest NixOS-WSL release](https://github.com/nix-community/NixOS-WSL/releases/latest). If you have WSL 2.4.4 or later, you can double-click the file to install it. Or install it from PowerShell:
+
+```
+wsl --install --from-file nixos.wsl
+```
+
+On older WSL versions, use:
+
+```
+wsl --import NixOS $env:USERPROFILE\NixOS nixos.wsl --version 2
+```
+
+Then open it:
+
+```
+wsl -d NixOS
+```
+
+Optionally, make it your default distro with `wsl -s NixOS`.
+
+##### 3. Enable mirrored networking
+
+This lets ROS 2's device discovery work without extra configuration, and lets your Windows browser reach the LOTUSim UI on `localhost`. In PowerShell, open:
+
+```
+notepad $env:USERPROFILE\.wslconfig
+```
+
+and add:
+
+```
+[wsl2]
+networkingMode=mirrored
+memory=16GB
+swap=16GB
+```
+
+##### 4. Configure NixOS for LOTUSim
+
+This step sets nix binary caches and graphics bridge. Inside the NixOS shell, open the system config:
+
+```
+sudo nano /etc/nixos/configuration.nix
+```
+
+Add these lines inside the main `{ ... }` block. Keep what's already there, especially the `imports` and `system.stateVersion` lines.
+
+```nix
+  # Flakes + binary caches (replaces Step 2)
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    extra-substituters = [ "https://ros.cachix.org" "https://naval-group.cachix.org" ];
+    extra-trusted-public-keys = [
+      "ros.cachix.org-1:dSyZxI8geDCJrwgvCOHDoAfOm5sV1wCPjBkKL+38Rvo="
+      "naval-group.cachix.org-1:ytTEzFEeuzQrC9IRYLzHGa5OnM65G95M6/sbPd0fy28="
+    ];
+  };
+
+  # GPU access through the Windows driver (replaces Step 3)
+  hardware.graphics.enable = true;
+  wsl.useWindowsDriver = true;
+
+  # Needed to clone the repo and for flakes to see your files
+  environment.systemPackages = with pkgs; [ git ];
+```
+
+Apply it:
+
+```
+sudo nixos-rebuild switch
+```
+
+> Without the trusted keys, Nix will quietly build the ROS/Gazebo packages from source the first time, which takes about an hour. If a build seems stuck, check that this rebuild succeeded.
+
+##### 5. Restart WSL
+
+In PowerShell:
+
+```
+wsl --shutdown
+```
+
+Then reopen NixOS with `wsl -d NixOS` and continue with [Path A, B or C](#path-a---run-without-installing).
+
+> **Troubleshooting:** If ROS nodes can't find each other, check the Windows Firewall first, since mirrored networking is sometimes blocked by default. NixOS also has its own firewall; for local development you can add `networking.firewall.enable = false;` to `configuration.nix` and rebuild. If `--gui` fails to open a window, try the Intel/AMD nixGL bridge from Step 3 (in the Linux / macOS section) as a fallback.
+
+</details>
+
+You're now ready to run LOTUSim!
+ 
+---
+
+## Path A - Run without installing
+ 
+Good for a first try. Nothing is added to your system permanently (aside from Nix itself).
+ 
+```sh
+nix run github:naval-group/LOTUSim -- run
+```
+
+In a second terminal, start the web UI:
+```sh
+nix run github:naval-group/LOTUSim#ui
+```
+
+Then open **http://localhost:8080** in your browser and head to [Try your first scenario](#try-your-first-scenario).
  
 ---
 
@@ -139,6 +253,8 @@ lotusim-ui
 ```
 
 Then open **http://localhost:8080** in your browser.
+
+To update later, see [Upgrading an installed build](#upgrading-an-installed-build).
  
 Now head to [Try your first scenario](#try-your-first-scenario).
  
@@ -146,7 +262,7 @@ Now head to [Try your first scenario](#try-your-first-scenario).
 
 ## Path C - Set up your dev environment
  
-1 - If you're going to modify LOTUSim's code, you want the developer workflow:
+If you're going to modify LOTUSim's code, you want the developer workflow:
  
 ```sh
 git clone https://github.com/naval-group/LOTUSim.git
@@ -156,36 +272,14 @@ mise run build          # builds the workspace
 mise run sim            # runs it. You can add the param --gui
 ```
 
-This gets the core simulator running. If you also want to work on the web UI or the physics engine (xdyn), or you want the full task reference — see **[Developing for LOTUSim](#developing-for-lotusim)** below.
+This gets the core simulator running. If you also want to work on the web UI or the physics engine (xdyn), or you want the full task reference, see **[Developing for LOTUSim](#developing-for-lotusim)** below.
  
----
-
-## Windows users
- 
-Nix isn't natively supported on Windows, so you'll run it inside **WSL2** (Windows Subsystem for Linux). It's a lightweight Linux environment that runs alongside Windows. Once it's set up, everything else in this guide (Paths A, B, and C) works exactly as written, from inside your WSL2 terminal.
- 
-1. Open PowerShell **as Administrator** and run:
-```powershell
-   wsl --install -d Ubuntu-24.04
-```
-2. Enable mirrored networking, so ROS 2's device discovery works without extra configuration. Open:
-```powershell
-   notepad $env:USERPROFILE\.wslconfig
-```
-   and add:
-```ini
-   [wsl2]
-   networkingMode=mirrored
-```
-3. Restart WSL, then open your Ubuntu shell and follow **any of the paths above** (A, B, or C) exactly as written.
-> If you hit networking issues after this, check your Windows Firewall, mirrored networking is sometimes blocked by default.
-
 ---
 
 ## Try your first scenario
  
 1. With LOTUSim and the web UI both running, open the UI in your browser:
-   - Installed via Path B: **http://localhost:8080**
+   - Container, Path A or Path B: **http://localhost:8080**
    - Dev setup (Path C, `nix run .#ui`): **http://localhost:8080**; if running the frontend directly with `npm run dev`, it's **http://localhost:5173**
 2. In the left panel, under **"Launch Scenario"**, select **`demo.yaml`**.
 3. Click **Launch Scenario**.
@@ -215,16 +309,16 @@ git submodule update --remote --merge
 - In Unity Hub -> **Projects**, add the "LOTUSim-Unity-modules" folder and open it.
 - Once the project opens, go to the **Project** tab (bottom panel), open the **Scenes** folder, and load one of the scenes.
 
-2. **Launch a scene**
+4. **Launch a scene**
 
-In Unity Hub, open a scene from the imported project (for example, the defense scenario).
+In the Unity Editor, open a scene from the imported project (for example, the defense scenario).
 > If the scene appears black, check that your graphics drivers are properly installed.
 
 ---
 
 # Developing for LOTUSim
  
-This section covers building LOTUSim from source, working on the web UI, developing the physics engine (xdyn), and how the pieces fit together internally. It assumes you've already done the [one-time setup](#one-time-setup) above. If you just want to run LOTUSim rather than modify it, [Path C](#path-c--set-up-a-dev-environment) above already gives you the short version.
+This section covers building LOTUSim from source, working on the web UI, developing the physics engine (xdyn), and how the pieces fit together internally. It assumes you've already done the [one-time setup](#one-time-setup) above. [Path C](#path-c---set-up-your-dev-environment) above is the short version.
  
 ---
 
@@ -300,11 +394,11 @@ Anything reached through the flake sees git-tracked files only. Modifications to
  
 ## Setting up the full stack
  
-[Path C](#path-c--set-up-a-dev-environment) above gets the core simulator running. LOTUSim also has a web UI (two repos) and a physics engine (a separate project, xdyn) — here's how to develop each.
+[Path C](#path-c---set-up-your-dev-environment) above gets the core simulator running. LOTUSim also has a web UI (two repos) and a physics engine (a separate project, xdyn) — here's how to develop each.
  
 ### Web UI
 
-The UI lives in two repositories, each packaged as its own flakee:
+The UI lives in two repositories, each packaged as its own flake:
 - [LOTUSim-UI-backend](https://github.com/naval-group/LOTUSim-UI-backend)
 - [LOTUSim-UI-frontend](https://github.com/naval-group/LOTUSim-UI-frontend)
 
