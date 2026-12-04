@@ -78,13 +78,13 @@ These characteristics are currently identical for every model in LOTUSim.
 
 ---
 
-## FREMM
+## Frigate
 
 | Field | Value |
 |---|---|
 | Family type | Surface |
 | Use goal | Demonstration |
-| Repo link | https://github.com/naval-group/LOTUSim/tree/main/assets/models/fremm |
+| Repo link | https://github.com/naval-group/LOTUSim/tree/main/assets/models/frigate |
 | Simulation Modes| Visual + Dynamics |
 | Actuators | Propellers, rudders |
 | Commands | via waypoint follower or xdyn with the propellers |
@@ -143,3 +143,71 @@ These characteristics are currently identical for every model in LOTUSim.
 | Visual fidelity | High |
 | Calibration status | Not calibrated |
 | Known limitations | - |
+
+---
+
+## X500
+
+| Field | Value |
+|---|---|
+| Family type | Aerial |
+| Use goal | Demonstration |
+| Repo link | https://github.com/naval-group/LOTUSim/tree/main/assets/models/x500 |
+| Simulation Modes| Visual Only |
+| Actuators | - |
+| Commands | via waypoint follower |
+| External Forces | - |
+| Visual fidelity | Medium |
+| Calibration status | Not calibrated |
+| Known limitations | visual only, no physics |
+
+---
+
+## Cargo Ship
+
+| Field | Value |
+|---|---|
+| Family type | Surface |
+| Use goal | Background traffic for Visual Demonstration |
+| Repo link | https://github.com/naval-group/LOTUSim/tree/main/assets/models/cargo_ship |
+| Simulation Modes| Visual Only |
+| Actuators | - |
+| Commands | via waypoint follower |
+| External Forces | - |
+| Visual fidelity | Medium |
+| Calibration status | Not calibrated |
+| Known limitations | visual only, no physics |
+
+---
+
+## RexROV 2
+
+| Field | Value |
+|---|---|
+| Family type | Underwater |
+| Use goal | Background traffic for Visual Demonstration |
+| Repo link | https://github.com/naval-group/LOTUSim/tree/main/assets/models/rexrov2 |
+| Simulation Modes| Visual Only |
+| Actuators | - |
+| Commands | via waypoint follower |
+| External Forces | - |
+| Visual fidelity | Medium |
+| Calibration status | Not calibrated |
+| Known limitations | visual only, no physics |
+
+---
+
+## SAGA
+
+| Field | Value |
+|---|---|
+| Family type | Underwater |
+| Use goal | Background traffic for Visual Demonstration |
+| Repo link | https://github.com/naval-group/LOTUSim/tree/main/assets/models/saga |
+| Simulation Modes| Visual Only |
+| Actuators | - |
+| Commands | via waypoint follower |
+| External Forces | - |
+| Visual fidelity | Medium |
+| Calibration status | Not calibrated |
+| Known limitations | visual only, no physics |

@@ -165,7 +165,7 @@ The default world we recommend to use is **lotusim.world**.
 ```xml
 <include>
     <uri>model://dtmb_hull</uri>
-    <name>fremm</name>
+    <name>frigate</name>
     <pose>0 0 0 0 0 0</pose>
  
     <lotus_param>

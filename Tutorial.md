@@ -274,7 +274,7 @@ Below is a complete example config, `defenseScenario.json`:
       "xdyn": true
     },
  
-    "Fremm": {
+    "Frigate": {
       "nb_agents": 1,
       "poses": [
         [-400.0, -4800.0, 0.0, 0.0, 0.0, 0.0]

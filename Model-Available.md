@@ -1,6 +1,6 @@
 LOTUSim comes with a set of default platform models you can drop straight into a scenario. All models are in **prototype stage**; great for getting started and testing algorithms, but not yet fully validated for production use.
 
-> For full technical specs (hydrodynamics, ROS 2 topics, calibration data, etc.), see [Model Specifications](https://github.com/naval-group/LOTUSim/wiki/Models-Specifications) in the Developer Guide.
+> For full technical specs (hydrodynamics, ROS 2 topics, calibration data, etc.), see [Model Specifications](https://github.com/naval-group/LOTUSim/wiki/Model-Specifications) in the Developer Guide.
 
 ---
 
@@ -30,7 +30,7 @@ DTMB 5415 boat hull, driven by rudder + propeller commands. The most calibrated 
 
 Demonstration-grade frigate model with propeller and rudder actuators, driven via the waypoint follower.
 
-<img src="images/fremm.png" alt="FREMM" width="250">
+<img src="images/frigate.png" alt="Frigate" width="250">
 
 ### [WAMV](https://github.com/naval-group/LOTUSim/tree/main/assets/models/wamv)
 **Type:** Surface · **Modes:** Visual only
@@ -57,3 +57,24 @@ Demonstration model with propeller and rudder actuators, driven via the waypoint
 **Type:** Air · **Modes:** Visual only
 
 <img src="images/X500.png" alt="X500" width="250">
+
+### [Cargo Ship](https://github.com/naval-group/LOTUSim/tree/main/assets/models/cargo_ship)
+**Type:** Surface · **Modes:** Visual only
+
+Demonstration model driven via the waypoint follower for background traffic. No dynamics yet.
+
+<img src="images/cargo_ship.png" alt="cargo_ship" width="250">
+
+### [RexROV 2](https://github.com/naval-group/LOTUSim/tree/main/assets/models/rexrov2)
+**Type:** Underwater · **Modes:** Visual only
+
+Demonstration model driven via the waypoint follower for background traffic. No dynamics yet.
+
+<img src="images/rexrov2.png" alt="rexrov2" width="250">
+
+### [SAGA](https://github.com/naval-group/LOTUSim/tree/main/assets/models/saga)
+**Type:** Underwater · **Modes:** Visual only
+
+Demonstration model driven via the waypoint follower for background traffic. No dynamics yet.
+
+<img src="images/saga.png" alt="saga" width="250">

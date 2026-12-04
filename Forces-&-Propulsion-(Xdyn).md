@@ -14,13 +14,13 @@ Declared under a body's `external forces:` section.
 |---|---|
 | **gravity** | Basic weight force. Used by every vessel model. |
 | **basic buoyancy** | Simple buoyancy from a fixed submerged volume, no hull mesh integration needed. Used by BlueROV2. |
-| **non-linear hydrostatic (fast)** | Hydrostatic force integrated over the hull mesh, optimised for speed. The default choice across most surface/underwater models (DTMB, LRAUV, FREMM, PHA, Commando). |
+| **non-linear hydrostatic (fast)** | Hydrostatic force integrated over the hull mesh, optimised for speed. The default choice across most surface/underwater models (DTMB, LRAUV, Frigate, PHA, Commando). |
 | **non-linear hydrostatic (exact)** | Same as above, but prioritises precision over speed. |
 | **non-linear Froude-Krylov** | Wave-induced pressure force integrated over the hull mesh. Used by DTMB and LRAUV. |
 | **diffraction** | Wave diffraction force, computed from a hydrodynamic database (HDB) file. Used by LRAUV. |
 | **radiation damping** | Damping force from the vessel's own motion in waves, also computed from an HDB file. Used by LRAUV. |
 | **linear damping** | Damping proportional to velocity, defined via a 6×6 damping matrix. Used by DTMB, BlueROV2, Commando. |
-| **quadratic damping** | Damping proportional to velocity squared. Used by DTMB, BlueROV2, FREMM, PHA. |
+| **quadratic damping** | Damping proportional to velocity squared. Used by DTMB, BlueROV2, Frigate, PHA. |
 | **resistance curve** | Calm-water resistance as a lookup table (speed → resistance). Used by DTMB. |
 
 > **Related but separate:** environmental conditions like waves (`airy`, `no waves`), wind (`uniform wind`, `power law wind profile`, `no wind`), and current (`ekman current`) are configured at the top of the YAML file under `environment models`, not per-body. See the [Xdyn User Guide](xdyn-user-guide#environment-models) for details.
