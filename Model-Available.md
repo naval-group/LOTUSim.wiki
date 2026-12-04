@@ -25,7 +25,7 @@ DTMB 5415 boat hull, driven by rudder + propeller commands. The most calibrated 
 
 <img src="images/dtmb.jpeg" alt="DTMB" width="250">
 
-### [FREMM](https://github.com/naval-group/LOTUSim/tree/main/assets/models/fremm)
+### [Frigate](https://github.com/naval-group/LOTUSim/tree/main/assets/models/frigate)
 **Type:** Surface · **Modes:** Visual + Dynamics
 
 Demonstration-grade frigate model with propeller and rudder actuators, driven via the waypoint follower.
